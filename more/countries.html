@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Available Countries - SILCO</title>
+</head>
+<body>
+
+    <style>
+/* Global */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #031313, #000);
+  color: #fff;
+}
+
+/* Navbar */
+.navbar {
+  width: 90%;
+  margin: 20px auto;
+  padding: 15px 30px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 255, 200, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(0,255,200,0.2);
+}
+@media screen and (max-width: 620px) {
+  .navbar {
+    width: 95%;
+    padding: 5px 5px;
+  }
+  
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: #00ffd5;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li {
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  opacity: 1;
+  color: #00ffd5;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.header h1 {
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
+.header p {
+  opacity: 0.6;
+}
+
+/* Countries Grid */
+.countries {
+  width: 85%;
+  margin: 50px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Card */
+.card {
+  padding: 40px 20px;
+  border-radius: 20px;
+  background: rgba(0, 255, 200, 0.05);
+  border: 1px solid rgba(0,255,200,0.2);
+  text-align: center;
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+  animation: 1s fadeInUp ease forwards;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.card:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.card:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeInUp {
+  
+0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow Effect */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,200,0.2), transparent);
+  top: -50%;
+  left: -50%;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: #00ffd5;
+}
+
+/* Text */
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  opacity: 0.6;
+}
+a{
+    text-decoration: none;
+    color: #fff;
+}
+
+/* Status Colors */
+.card p {
+  color: #00ffd5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 28px;
+  }
+}
+
+/* footer */
+.footer {
+  background: linear-gradient(135deg, #021212, #063f3a);
+  color: #d1f7f5;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer h2, .footer h3 {
+  color: #00ffd5;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0dcd8;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #00ffd5;
+  padding-left: 5px;
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 20px;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: #00ffd5;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+  font-size: 13px;
+  color: #8fcfc9;
+}
+
+    </style>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">SIL<span>CO</span></div>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../marketplace.html">Products</a></li>
+    <li><a href="../more.html">More</a></li>
+  </ul>
+</nav>
+
+<!-- Page Title -->
+<section class="header">
+  <h1>Available Countries</h1>
+  <p>See where SILCO is currently active and expanding</p>
+</section>
+
+<!-- Countries Grid -->
+<section class="countries">
+
+  <div class="card">
+    <h2>🇱🇰 Sri Lanka</h2>
+    <p>Fully Available</p>
+  </div>
+
+  <div class="card">
+    <h2>🇮🇳 India</h2>
+    <p>Fully Available</p>
+  </div>
+
+  <div class="card">
+    <h2>🇸🇬 Singapore</h2>
+    <p>Expanding Soon</p>
+  </div>
+
+  <div class="card">
+    <h2>🇦🇪 UAE</h2>
+    <p>Beta Access</p>
+  </div>
+
+  <div class="card">
+    <h2>🇬🇧 UK</h2>
+    <p>Coming Soon</p>
+  </div>
+
+  <div class="card">
+    <h2>🇺🇸 USA</h2>
+    <p>Coming Soon</p>
+  </div>
+
+</section>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <h2>SILCO</h2>
+      <p>Building secure and futuristic digital experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="../marketplace.html">Products</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SILCO. All rights reserved.</p>
+  </div>
+</footer>
+
+
+</body>
+</html>

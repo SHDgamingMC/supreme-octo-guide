@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SILCO — Partners</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f0e;
+      --card: #131f1c;
+      --card-hover: #162420;
+      --teal: #00c8a8;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8f0ee;
+      --muted: #7a9e98;
+      --arrow: #2e4540;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BG GLOWS ─────────────────────────────────── */
+    .glow {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(0,200,168,0.05) 0%, transparent 70%);
+    }
+    .glow-1 { width: 600px; height: 600px; top: -160px; left: -160px; }
+    .glow-2 { width: 400px; height: 400px; bottom: 0; right: -80px; }
+
+    /* ── NAV ──────────────────────────────────────── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 36px;
+      background: rgba(10,15,14,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 200;
+    }
+    .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em; }
+    .logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.04em; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      max-width: 860px; margin: 0 auto;
+      padding: 60px 36px 40px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.73rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--teal); border: 1px solid rgba(0,200,168,0.3);
+      padding: 4px 14px; border-radius: 20px; margin-bottom: 22px;
+    }
+    .hero-badge::before { content: '🤝'; font-size: 0.85rem; }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      line-height: 1.08; margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero p { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 500px; margin: 0 auto 40px; }
+
+    /* ── STATS STRIP ──────────────────────────────── */
+    .stats {
+      display: flex; justify-content: center; gap: 0;
+      max-width: 700px; margin: 0 auto 56px;
+      border: 1px solid var(--border); border-radius: 14px;
+      background: var(--card); overflow: hidden;
+    }
+    .stat {
+      flex: 1; padding: 22px 12px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--teal);
+      letter-spacing: 0.04em; line-height: 1;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 5px; text-transform: uppercase; }
+
+    /* ── SECTION LABEL ────────────────────────────── */
+    .section-label {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 24px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-label span {
+      font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ── GRID ─────────────────────────────────────── */
+    .grid {
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    /* ── CARD BASE ────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 26px 26px;
+      position: relative; cursor: pointer; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: background .25s, border-color .25s, transform .25s;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(0,200,168,0.07), transparent 60%);
+      opacity: 0; transition: opacity .3s;
+    }
+    .card:hover { background: var(--card-hover); border-color: rgba(0,200,168,0.28); transform: translateY(-3px); }
+    .card:hover::before { opacity: 1; }
+    .card:hover .arrow { background: var(--teal); color: #000; }
+
+    /* featured tint */
+    .card.featured {
+      background: linear-gradient(140deg, #0f2c26 0%, #112920 100%);
+      border-color: rgba(0,200,168,0.35);
+    }
+    .card.featured::before { opacity: .5; }
+
+    /* full-width banner */
+    .card.banner {
+      grid-column: 1 / -1;
+      flex-direction: row; align-items: center; gap: 28px;
+      background: linear-gradient(135deg, #0d2e27 0%, #0b2420 100%);
+      border-color: rgba(0,200,168,0.3);
+      padding: 34px 36px;
+    }
+    .card.banner .banner-body { flex: 1; }
+    .card.banner .banner-icon { font-size: 3rem; flex-shrink: 0; }
+    .card.banner .banner-btn {
+      flex-shrink: 0;
+      background: var(--teal); color: #000;
+      border: none; border-radius: 9px;
+      padding: 13px 30px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .card.banner .banner-btn:hover { opacity: .85; transform: scale(1.03); }
+
+    /* span 2 cols */
+    .card.span2 { grid-column: span 2; }
+
+    /* ── CARD PARTS ───────────────────────────────── */
+    .arrow {
+      position: absolute; top: 16px; right: 16px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--arrow);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; color: var(--muted);
+      transition: background .2s, color .2s;
+    }
+    .icon { font-size: 2.2rem; margin-bottom: 4px; }
+    .card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .tag {
+      font-size: 0.68rem; letter-spacing: 0.06em;
+      padding: 3px 10px; border-radius: 12px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .tag.accent { border-color: rgba(0,200,168,0.4); color: var(--teal); }
+    .tag.fill { background: rgba(0,200,168,0.09); border-color: transparent; color: var(--teal); }
+
+    .meta {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: auto; padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem; color: var(--muted);
+    }
+
+    /* logo strip inside span2 card */
+    .logo-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
+    }
+    .logo-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 14px;
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PARTNER TIERS SECTION ────────────────────── */
+    .tiers-wrap {
+      max-width: 1100px; margin: 48px auto 0;
+      padding: 0 24px 80px;
+    }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px; margin-top: 0;
+    }
+    .tier-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: border-color .25s, transform .25s;
+    }
+    .tier-card:hover { border-color: rgba(0,200,168,0.28); transform: translateY(-3px); }
+    .tier-card.gold { border-color: rgba(255,196,0,0.3); background: linear-gradient(145deg,#1c1a0a,#131f1c); }
+    .tier-card.silver { border-color: rgba(180,180,180,0.2); }
+    .tier-card.bronze { border-color: rgba(180,100,50,0.2); }
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 3px 12px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .gold .tier-badge { background: rgba(255,196,0,0.12); color: #ffc400; border: 1px solid rgba(255,196,0,0.3); }
+    .silver .tier-badge { background: rgba(180,180,180,0.08); color: #b4b4b4; border: 1px solid rgba(180,180,180,0.25); }
+    .bronze .tier-badge { background: rgba(180,100,50,0.1); color: #c87850; border: 1px solid rgba(180,100,50,0.25); }
+    .tier-icon { font-size: 2rem; margin-bottom: 12px; }
+    .tier-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .tier-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+    .tier-perks { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .tier-perks li { font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .tier-perks li::before { content: '✓'; color: var(--teal); font-weight: 600; flex-shrink: 0; }
+
+    /* ── MODAL ────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999; opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #141f1c;
+      border: 1px solid rgba(0,200,168,0.25);
+      border-radius: 20px; padding: 40px;
+      max-width: 520px; width: 92%;
+      transform: translateY(22px); transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .m-icon { font-size: 2rem; margin-bottom: 12px; }
+    .modal h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .modal p { color: var(--muted); font-size: 0.87rem; line-height: 1.7; margin-bottom: 20px; }
+    .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .modal input, .modal select, .modal textarea {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: 'Barlow', sans-serif;
+      font-size: 0.87rem; padding: 12px 14px;
+      margin-bottom: 10px; outline: none;
+      transition: border-color .2s;
+    }
+    .modal select option { background: #141f1c; }
+    .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--teal); }
+    .modal textarea { resize: vertical; min-height: 80px; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+    .btn-submit {
+      flex: 1; background: var(--teal); color: #000; border: none;
+      padding: 13px; border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: opacity .2s;
+    }
+    .btn-submit:hover { opacity: .85; }
+    .btn-cancel {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--muted); padding: 13px 20px; border-radius: 8px;
+      cursor: pointer; font-family: 'Barlow', sans-serif;
+      transition: border-color .2s;
+    }
+    .btn-cancel:hover { border-color: var(--muted); }
+
+    /* footer */
+.footer {
+  background: linear-gradient(135deg, #021212, #063f3a);
+  color: #d1f7f5;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer h2, .footer h3 {
+  color: #00ffd5;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0dcd8;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #00ffd5;
+  padding-left: 5px;
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 20px;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: #00ffd5;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+  font-size: 13px;
+  color: #8fcfc9;
+}
+
+    /* ── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2,1fr); }
+      .card.span2 { grid-column: span 2; }
+      .tiers-grid { grid-template-columns: repeat(2,1fr); }
+      .tiers-grid .tier-card:last-child { grid-column: span 2; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 12px 16px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 0.8rem; }
+
+      .hero { padding: 40px 16px 28px; }
+      .hero p { font-size: 0.88rem; }
+
+      .stats { flex-direction: column; border-radius: 12px; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .stat:last-child { border-bottom: none; }
+
+      .section-label { padding: 0 16px 14px; }
+      .grid { grid-template-columns: 1fr; padding: 0 16px; gap: 10px; }
+      .card.span2 { grid-column: span 1; }
+      .card.banner { flex-direction: column; align-items: flex-start; padding: 24px 20px; gap: 16px; }
+      .card.banner .banner-btn { width: 100%; text-align: center; }
+
+      .tiers-wrap { padding: 0 16px 60px; }
+      .tiers-grid { grid-template-columns: 1fr; }
+      .tiers-grid .tier-card:last-child { grid-column: span 1; }
+
+      .modal-overlay { align-items: flex-end; }
+      .modal { border-radius: 20px 20px 0 0; padding: 24px 18px 32px; width: 100%; max-width: 100%; max-height: 90vh; overflow-y: auto; }
+      .modal-actions { flex-direction: column; }
+
+      footer { padding: 36px 16px 24px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 { font-size: 1.8rem; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SIL<span>CO</span></div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../marketplace.html">Products</a>
+    <a href="../more.html" class="active">More</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Partnership & Collaboration</div>
+  <h1>Grow Together<br>With <em>SILCO</em></h1>
+  <p>Join our global partner network and unlock new revenue streams, co-marketing opportunities, and direct access to our platform ecosystem.</p>
+</div>
+
+<!-- STATS -->
+<div class="stats" style="padding: 0 24px; max-width:700px; margin: 0 auto 56px;">
+  <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Active Partners</div></div>
+  <div class="stat"><div class="stat-num">38</div><div class="stat-label">Countries</div></div>
+  <div class="stat"><div class="stat-num">$4M+</div><div class="stat-label">Partner Revenue</div></div>
+  <div class="stat"><div class="stat-num">96%</div><div class="stat-label">Satisfaction</div></div>
+</div>
+
+<!-- SECTION: PARTNERSHIP TYPES -->
+<div class="section-label"><span>Partnership Types</span></div>
+<div class="grid">
+
+  <div class="card featured" onclick="openModal('Technology Partner','Integrate your technology with SILCO\'s platform and co-sell to our growing merchant base.','🔗',['Technology','Revenue Share','API Access'])">
+    <div class="arrow">↗</div>
+    <div class="icon">🔗</div>
+    <div class="card-title">Technology Partner</div>
+    <div class="card-desc">Integrate your tech with SILCO's platform and co-sell to our growing merchant base worldwide.</div>
+    <div class="tags">
+      <span class="tag accent">Featured</span>
+      <span class="tag fill">API Access</span>
+      <span class="tag">Revenue Share</span>
+    </div>
+    <div class="meta"><span>🌍 Global</span><span>·</span><span>⚡ Fast Onboarding</span></div>
+  </div>
+
+  <div class="card" onclick="openModal('Reseller Partner','Resell SILCO products and services in your market and earn competitive commissions on every deal.','🤝',['Reseller','Commission','Sales Support'])">
+    <div class="arrow">↗</div>
+    <div class="icon">🤝</div>
+    <div class="card-title">Reseller Partner</div>
+    <div class="card-desc">Resell SILCO products in your market and earn competitive commissions on every deal you close.</div>
+    <div class="tags">
+      <span class="tag">Commission</span>
+      <span class="tag">Sales Support</span>
+    </div>
+    <div class="meta"><span>📈 Up to 30%</span><span>·</span><span>🏷️ Co-branded</span></div>
+  </div>
+
+  <div class="card" onclick="openModal('Agency Partner','Build and manage SILCO-powered stores for your clients. Get certified and unlock exclusive agency benefits.','🎯',['Agency','Certified','Client Support'])">
+    <div class="arrow">↗</div>
+    <div class="icon">🎯</div>
+    <div class="card-title">Agency Partner</div>
+    <div class="card-desc">Build SILCO-powered experiences for clients. Get certified and unlock exclusive agency perks.</div>
+    <div class="tags">
+      <span class="tag">Certified</span>
+      <span class="tag">Client Support</span>
+    </div>
+    <div class="meta"><span>🏅 Certification</span><span>·</span><span>🛠️ Dev Tools</span></div>
+  </div>
+
+  <div class="card span2" onclick="openModal('Strategic Alliance','Form a deep strategic partnership with SILCO — co-develop features, share roadmaps, and build together.','🌐',['Strategic','Co-Development','Executive Access'])">
+    <div class="arrow">↗</div>
+    <div class="icon">🌐</div>
+    <div class="card-title">Strategic Alliance</div>
+    <div class="card-desc">Form a deep partnership — co-develop features, align roadmaps, and build the future of fashion tech together. Reserved for enterprise-scale organizations ready to grow with us long-term.</div>
+    <div class="logo-strip">
+      <span class="logo-pill">Co-development</span>
+      <span class="logo-pill">Executive Access</span>
+      <span class="logo-pill">Shared Roadmap</span>
+      <span class="logo-pill">Joint GTM</span>
+      <span class="logo-pill">Revenue Sharing</span>
+    </div>
+    <div class="meta"><span>🏢 Enterprise</span><span>·</span><span>📞 Dedicated CSM</span></div>
+  </div>
+
+  <div class="card" onclick="openModal('Affiliate Partner','Earn recurring commissions by referring customers to SILCO through your content, community, or network.','💸',['Affiliate','Passive Income','Tracking Dashboard'])">
+    <div class="arrow">↗</div>
+    <div class="icon">💸</div>
+    <div class="card-title">Affiliate Partner</div>
+    <div class="card-desc">Earn recurring commissions by referring customers through your content, community, or network.</div>
+    <div class="tags">
+      <span class="tag fill">Passive Income</span>
+      <span class="tag">Dashboard</span>
+    </div>
+    <div class="meta"><span>💰 15% recurring</span><span>·</span><span>📊 Live tracking</span></div>
+  </div>
+
+  <!-- BANNER -->
+  <div class="card banner" data-no-modal>
+    <div class="banner-icon">📬</div>
+    <div class="banner-body">
+      <div class="card-title" style="margin-bottom:6px;">Ready to Partner With Us?</div>
+      <div class="card-desc">Tell us about your company and the collaboration you have in mind. Our partnerships team will follow up within 48 hours.</div>
+    </div>
+    <button class="banner-btn" onclick="openModal('Partnership Inquiry','Tell us about your company and the type of collaboration you\'re interested in. We\'ll get back to you within 48 hours.','📬',['Open Partnership','Any Type'])">Get In Touch</button>
+  </div>
+
+</div>
+
+<!-- SECTION: PARTNER TIERS -->
+<div class="tiers-wrap">
+  <div class="section-label" style="padding-left:0;padding-right:0;margin-bottom:18px;"><span>Partner Tiers</span></div>
+  <div class="tiers-grid">
+
+    <div class="tier-card gold">
+      <div class="tier-badge">Gold</div>
+      <div class="tier-icon">🏆</div>
+      <div class="tier-name">Gold Partner</div>
+      <div class="tier-desc">For high-performing partners driving significant volume and impact across markets.</div>
+      <ul class="tier-perks">
+        <li>Priority co-marketing campaigns</li>
+        <li>Dedicated partner success manager</li>
+        <li>Early access to new features</li>
+        <li>Highest commission tiers</li>
+        <li>Executive business reviews</li>
+      </ul>
+    </div>
+
+    <div class="tier-card silver">
+      <div class="tier-badge">Silver</div>
+      <div class="tier-icon">🥈</div>
+      <div class="tier-name">Silver Partner</div>
+      <div class="tier-desc">For established partners with consistent performance and growing customer portfolios.</div>
+      <ul class="tier-perks">
+        <li>Co-branded marketing assets</li>
+        <li>Shared Slack channel support</li>
+        <li>Beta program access</li>
+        <li>Enhanced commission rates</li>
+        <li>Quarterly business reviews</li>
+      </ul>
+    </div>
+
+    <div class="tier-card bronze">
+      <div class="tier-badge">Bronze</div>
+      <div class="tier-icon">🥉</div>
+      <div class="tier-name">Bronze Partner</div>
+      <div class="tier-desc">The entry point for new partners getting started with SILCO's ecosystem and growing.</div>
+      <ul class="tier-perks">
+        <li>Partner portal access</li>
+        <li>Standard documentation & guides</li>
+        <li>Community forum support</li>
+        <li>Base commission rates</li>
+        <li>Annual business review</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeOnBg(event)">
+  <div class="modal">
+    <div class="m-icon" id="m-icon"></div>
+    <h2 id="m-title"></h2>
+    <p id="m-desc"></p>
+    <div class="modal-tags" id="m-tags"></div>
+    <input type="text" placeholder="Company name" />
+    <input type="text" placeholder="Your full name" />
+    <input type="email" placeholder="Business email address" />
+    <select>
+      <option value="" disabled selected>Partnership type you're interested in</option>
+      <option>Technology Partner</option>
+      <option>Reseller Partner</option>
+      <option>Agency Partner</option>
+      <option>Strategic Alliance</option>
+      <option>Affiliate Partner</option>
+      <option>Other</option>
+    </select>
+    <textarea placeholder="Tell us about your company and what you're hoping to achieve (optional)"></textarea>
+    <div class="modal-actions">
+      <button class="btn-submit" onclick="submitForm()">Submit Inquiry</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <h2>SILCO</h2>
+      <p>Building secure and futuristic digital experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="../marketplace.html">Products</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SILCO. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+  function openModal(title, desc, icon, tags) {
+    document.getElementById('m-title').textContent = title;
+    document.getElementById('m-desc').textContent = desc;
+    document.getElementById('m-icon').textContent = icon;
+    const tc = document.getElementById('m-tags');
+    tc.innerHTML = tags.map(t => `<span class="tag ${t==='Featured'?'accent':''}">${t}</span>`).join('');
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function closeOnBg(e) { if (e.target.id === 'modal') closeModal(); }
+  function submitForm() {
+    closeModal();
+    const toast = document.createElement('div');
+    toast.textContent = '✓ Inquiry submitted — we\'ll be in touch within 48hrs!';
+    Object.assign(toast.style, {
+      position:'fixed', bottom:'28px', left:'50%', transform:'translateX(-50%)',
+      background:'var(--teal)', color:'#000', padding:'13px 28px',
+      borderRadius:'9px', fontFamily:"'Barlow Condensed',sans-serif",
+      fontWeight:'700', letterSpacing:'0.07em', fontSize:'0.9rem',
+      zIndex:'9999', opacity:'0', transition:'opacity .3s',
+      whiteSpace:'nowrap', maxWidth:'90vw', textAlign:'center'
+    });
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => toast.style.opacity = '1');
+    setTimeout(() => { toast.style.opacity='0'; setTimeout(()=>toast.remove(),400); }, 3000);
+  }
+</script>
+</body>
+</html>

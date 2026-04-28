@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILCO | Report Issues</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <style>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif; /* Or your preferred sans-serif font */
+}
+
+body {
+    background-color: #050a0a; /* Deep dark background */
+    color: #ffffff;
+    min-height: 100vh;
+
+}
+
+/* Navbar match */
+.navbar {
+    width: 90%;
+    max-width: 1200px;
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-weight: bold;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.circle-icon {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #00d2ff;
+    border-radius: 50%;
+}
+
+.nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+}
+
+/* Form Card match */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 40px 20px;
+}
+
+.form-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.bug-emoji {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Input Styles */
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select, textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 15px;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00d2ff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom dropdown arrow for dark theme */
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 15px;
+}
+
+select option{
+    color: #000;
+}
+
+
+
+/* Button match to the 'Contact Us' teal color */
+.submit-btn {
+    width: 100%;
+    background: #008060; /* Teal tone from your UI */
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #00a078;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 128, 96, 0.3);
+}
+
+.footer {
+  background: linear-gradient(135deg, #021212, #063f3a);
+  color: #d1f7f5;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer h2, .footer h3 {
+  color: #00ffd5;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0dcd8;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #00ffd5;
+  padding-left: 5px;
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 20px;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: #00ffd5;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+  font-size: 13px;
+  color: #8fcfc9;
+}
+
+</style>
+
+    <center><nav class="navbar">
+        <div class="logo">
+             SILCO
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">More</a>
+        </div>
+    </nav></center>
+
+    <main class="container">
+        <section class="form-card">
+            <div class="header">
+                <span class="bug-emoji">🐛</span>
+                <h1>Report Issues</h1>
+                <p>Found a bug? Let us know and we'll fix it fast.</p>
+            </div>
+
+            <form id="issue-form">
+                <div class="input-group">
+                    <label for="issue-type">Issue Type</label>
+                    <select id="issue-type" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="bug">Technical Bug</option>
+                        <option value="ui">UI/UX Layout Issue</option>
+                        <option value="account">Account Access</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" placeholder="Briefly describe the issue" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" rows="5" placeholder="What happened and how can we reproduce it?" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Report</button>
+            </form>
+        </section>
+    </main>
+
+
+    <footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <h2>SILCO</h2>
+      <p>Building secure and futuristic digital experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="../marketplace.html">Products</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SILCO. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

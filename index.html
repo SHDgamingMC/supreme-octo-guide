@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILCO | Smart Fashion Tech</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="bg-glow"></div>
+
+    <!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" id="mobileNav">
+  <ul class="mobile-nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="#" class="active">Products</a></li>
+    <li><a href="./more/contact.html">Contact</a></li>
+    <li><a href="./more.html">More</a></li>
+  </ul>
+  <div class="mobile-nav-line"></div>
+  <div class="mobile-nav-footer">
+    <span>© 2026 SILCO</span>
+    <span>Neural Fashion</span>
+  </div>
+</div>
+
+    <nav>
+        <div class="logo">SIL<span>CO</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#lab">Tech</a>
+            <a href="./marketplace.html">Products</a>
+            <a href="./more.html">More</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1 class="anim-up">Style <span>Optimized</span></h1>
+        <p class="anim-up">Wearable technology for the next generation of creators.</p>
+    </section>
+
+    <div class="live-status glass">
+    <div class="status-dot"></div>
+    <div class="data-text">
+        <span style="font-size: 0.7rem; opacity: 0.6;">NEURAL LINK: ACTIVE</span><br>
+        <strong>BPM: <span id="bpm-val">72</span></strong>
+    </div>
+</div>
+
+<div id="ocean">
+
+</div>
+
+<section id="lab">
+    <div class="section-header">
+        <h2 class="anim-scroll">The Fabric <span>Lab</span></h2>
+        <p>Engineering the threads of tomorrow.</p>
+    </div>
+    
+    <div class="lab-container">
+        <div class="lab-card glass anim-scroll">
+            <div class="icon">⚡</div>
+            <h4>Kinetic Threads</h4>
+            <p>Harvests energy from your movement to charge your devices via USB-C integrated cuffs.</p>
+        </div>
+        <div class="lab-card glass anim-scroll">
+            <div class="icon">🌡️</div>
+            <h4>Onyx-Membrane</h4>
+            <p>A smart layer that expands or contracts based on external temperature for perfect regulation.</p>
+        </div>
+        <div class="lab-card glass anim-scroll">
+            <div class="icon">🧠</div>
+            <h4>Neuro-Link</h4>
+            <p>Conductive fibers that sync with your brainwaves to change garment color based on mood.</p>
+        </div>
+    </div>
+</section>
+
+
+
+
+    <section id="impact">
+    <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+        <h2 class="anim-scroll">CyberWeave <span>Network</span></h2>
+        <p>Real-time data from our global ecosystem.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card glass anim-scroll">
+            <h3 class="counter" data-target="15400">0</h3>
+            <p>Units Shipped</p>
+        </div>
+        <div class="stat-card glass anim-scroll">
+            <h3 class="counter" data-target="52000">0</h3>
+            <p>Active Members</p>
+        </div>
+        <div class="stat-card glass anim-scroll">
+            <h3 class="counter" data-target="890">0</h3>
+            <p>Metric Tons CO2 Offset</p>
+        </div>
+        <div class="stat-card glass anim-scroll">
+            <h3 class="counter" data-target="12">0</h3>
+            <p>Global Design Awards</p>
+        </div>
+    </div>
+</section>
+
+
+    <section id="contact">
+        <div class="contact-box anim-scroll">
+            <h2>Experience Tomorrow</h2>
+            <p style="margin-bottom: 30px;">Enter your email to receive early access.</p>
+            <form onsubmit="handleForm(event)">
+                <input type="email" placeholder="email@fashion.tech" required><br>
+                <button type="submit" class="cta">Request Invite</button>
+            </form>
+        </div>
+    </section>
+
+    <div id="modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Product Name</h2>
+            <p id="modal-desc" style="margin: 20px 0; opacity: 0.8;"></p>
+            <div class="close-btn" onclick="closeModal()">Close Details</div>
+        </div>
+    </div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <h2>SILCO</h2>
+      <p>Building secure and futuristic digital experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./more/about.html">About</a></li>
+        <li><a href="./marketplace.html">Products</a></li>
+        <li><a href="./more/contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SILCO. All rights reserved.</p>
+  </div>
+</footer>
+
+    <script>
+        // 1. Functional Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        // Cursor scaling on hover
+        document.querySelectorAll('a, button, .grid-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+
+        // 2. Functional Animations (GSAP)
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".anim-up", {
+            y: 100, opacity: 0, duration: 1, stagger: 0.2, ease: "power4.out"
+        });
+
+        document.querySelectorAll('.anim-scroll').forEach(item => {
+            gsap.from(item, {
+                scrollTrigger: { trigger: item, start: "top 90%" },
+                y: 50, opacity: 0, duration: 1, ease: "power2.out"
+            });
+        });
+
+        // 3. Functional Modal Logic
+        function openModal(title, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('modal').style.display = 'flex';
+            gsap.from(".modal-content", { scale: 0.8, opacity: 0, duration: 0.5 });
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // 4. Functional Form Handling
+        function handleForm(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Processing...";
+            setTimeout(() => {
+                alert("Smart Protocol Initiated. Check your inbox.");
+                btn.innerText = "Request Invite";
+                e.target.reset();
+            }, 1500);
+        }
+
+        /* ── HAMBURGER ── */
+const hamburger   = document.getElementById('hamburger');
+const mobileNav   = document.getElementById('mobileNav');
+
+hamburger.addEventListener('click',()=>{
+  const isOpen = mobileNav.classList.toggle('open');
+  hamburger.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+});
+
+mobileNav.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    mobileNav.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow='';
+  });
+});
+    </script>
+    <script src="./script.js"></script>
+</body>
+</html>

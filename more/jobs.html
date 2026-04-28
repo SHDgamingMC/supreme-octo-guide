@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SILCO — Jobs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet"/>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0f0e;
+      --bg2: #111917;
+      --card: #131f1c;
+      --card-hover: #162420;
+      --teal: #00c8a8;
+      --teal2: #1a9e88;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8f0ee;
+      --muted: #7a9e98;
+      --arrow: #3a4f4b;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 36px;
+      background: rgba(10,15,14,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { font-family: 'Barlow Condensed', sans-serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.05em; }
+    .logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 64px 36px 36px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(0,200,168,0.3);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 36px 48px;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-btn.active { background: rgba(0,200,168,0.12); border-color: var(--teal); color: var(--teal); }
+
+    /* GRID */
+    .grid-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px 28px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(0,200,168,0.06), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover { background: var(--card-hover); border-color: rgba(0,200,168,0.25); transform: translateY(-3px); }
+    .card:hover::before { opacity: 1; }
+
+    .card.featured {
+      background: linear-gradient(135deg, #0f2b25 0%, #112920 100%);
+      border-color: rgba(0,200,168,0.35);
+    }
+    .card.featured::before { opacity: 0.6; }
+
+    .card-arrow {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--arrow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .card:hover .card-arrow { background: var(--teal); color: #000; }
+
+    .card-icon { font-size: 2rem; margin-bottom: 6px; }
+
+    .card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.teal { border-color: rgba(0,200,168,0.4); color: var(--teal); }
+    .tag.remote { background: rgba(0,200,168,0.08); }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .card-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* WIDE CARD (contact-style banner) */
+    .card.wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(135deg, #0f2e27 0%, #0c2520 100%);
+      border-color: rgba(0,200,168,0.3);
+    }
+    .card.wide .card-icon { font-size: 2.4rem; flex-shrink: 0; }
+    .card.wide .wide-text { flex: 1; }
+    .card.wide .cta-btn {
+      flex-shrink: 0;
+      background: var(--teal);
+      color: #000;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .card.wide .cta-btn:hover { opacity: 0.85; transform: scale(1.03); }
+
+    /* footer */
+.footer {
+  background: linear-gradient(135deg, #021212, #063f3a);
+  color: #d1f7f5;
+  padding: 50px 20px 20px;
+  margin-top: 50px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer h2, .footer h3 {
+  color: #00ffd5;
+  margin-bottom: 15px;
+}
+
+.footer p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a0dcd8;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  text-decoration: none;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-links ul li a:hover {
+  color: #00ffd5;
+  padding-left: 5px;
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 20px;
+  color: #c6f5f1;
+  transition: 0.3s;
+}
+
+.footer-social .social-icons a:hover {
+  color: #00ffd5;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+  font-size: 13px;
+  color: #8fcfc9;
+}
+    
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #141f1c;
+      border: 1px solid rgba(0,200,168,0.25);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 520px;
+      width: 90%;
+      transform: translateY(20px);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .modal p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px; }
+    .modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .modal input, .modal textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.88rem;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--teal); }
+    .modal textarea { resize: vertical; min-height: 90px; }
+    .modal-actions { display: flex; gap: 12px; margin-top: 8px; }
+    .btn-apply {
+      flex: 1;
+      background: var(--teal);
+      color: #000;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-apply:hover { opacity: 0.85; }
+    .btn-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      transition: border-color 0.2s;
+    }
+    .btn-close:hover { border-color: var(--muted); }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+
+    /* Tablet: 2-col grid, tighter padding */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.82rem; }
+
+      .hero { padding: 44px 20px 28px; }
+      .hero p { font-size: 0.92rem; }
+
+      .filter-bar { padding: 0 20px 36px; gap: 8px; }
+      .filter-btn { padding: 7px 14px; font-size: 0.78rem; }
+
+      .grid-wrap { padding: 0 16px 60px; gap: 12px;
+                   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+
+      .card.wide { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .card.wide .cta-btn { width: 100%; text-align: center; }
+
+      .modal { padding: 28px 24px; }
+    }
+
+    /* Mobile: single column, hamburger-style nav */
+    @media (max-width: 480px) {
+      nav { padding: 12px 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.78rem; }
+
+      .hero { padding: 36px 16px 20px; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 0.88rem; }
+
+      .filter-bar { padding: 0 16px 28px; }
+      .filter-btn { padding: 6px 12px; font-size: 0.74rem; }
+
+      .grid-wrap {
+        padding: 0 12px 48px;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .card { padding: 24px 20px 20px; }
+      .card.wide { padding: 24px 20px; }
+      .card.wide .card-icon { font-size: 1.8rem; }
+
+      .modal-overlay { align-items: flex-end; }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        padding: 24px 18px 32px;
+        max-height: 90vh;
+        overflow-y: auto;
+        width: 100%;
+        max-width: 100%;
+      }
+      .modal h2 { font-size: 1.3rem; }
+      .modal-actions { flex-direction: column; }
+      .btn-close { text-align: center; }
+    }
+
+    /* ── END RESPONSIVE ─────────────────────────────── */
+
+    /* GLOW BG */
+    .bg-glow {
+      position: fixed;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,168,0.04) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow2 {
+      position: fixed;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,168,0.03) 0%, transparent 70%);
+      bottom: 50px; right: -50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SIL<span>CO</span></div>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../marketplace.html">Products</a>
+    <a href="../more.html" class="active">More</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">We're Hiring</div>
+  <h1>Join Our Growing<br>Team</h1>
+  <p>We're building something special. Come work with passionate people solving real problems across fashion, tech, and beyond.</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterJobs('all', this)">All Roles</button>
+  <button class="filter-btn" onclick="filterJobs('engineering', this)">Engineering</button>
+  <button class="filter-btn" onclick="filterJobs('design', this)">Design</button>
+  <button class="filter-btn" onclick="filterJobs('marketing', this)">Marketing</button>
+  <button class="filter-btn" onclick="filterJobs('operations', this)">Operations</button>
+</div>
+
+<!-- JOB GRID -->
+<div class="grid-wrap" id="grid">
+
+  <div class="card featured" data-cat="engineering" onclick="openModal('Senior Frontend Engineer','Build beautiful, fast interfaces that millions will use. You will own the frontend architecture and ship features end-to-end.','🖥️',['Engineering','Remote','Full-time'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">🖥️</div>
+    <div class="card-title">Senior Frontend Engineer</div>
+    <div class="card-desc">Build fast, beautiful interfaces. Own the frontend architecture and ship features end-to-end.</div>
+    <div class="card-tags">
+      <span class="tag teal">Featured</span>
+      <span class="tag remote">Remote</span>
+      <span class="tag">Full-time</span>
+    </div>
+    <div class="card-meta">
+      <span>🌍 Remote</span>
+      <span>·</span>
+      <span>💰 $90k – $130k</span>
+    </div>
+  </div>
+
+  <div class="card" data-cat="design" onclick="openModal('UI/UX Designer','Create stunning user experiences for our fashion-tech platform. You will drive visual direction and prototype rapidly.','🎨',['Design','Hybrid','Full-time'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">🎨</div>
+    <div class="card-title">UI / UX Designer</div>
+    <div class="card-desc">Drive visual direction for our fashion-tech platform. Prototype rapidly and ship stunning experiences.</div>
+    <div class="card-tags">
+      <span class="tag">Hybrid</span>
+      <span class="tag">Full-time</span>
+    </div>
+    <div class="card-meta">
+      <span>🏙️ Hybrid</span>
+      <span>·</span>
+      <span>💰 $70k – $100k</span>
+    </div>
+  </div>
+
+  <div class="card" data-cat="engineering" onclick="openModal('Backend Engineer','Design and scale our API infrastructure handling millions of requests. Python/Node experience preferred.','⚙️',['Engineering','Remote','Full-time'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">⚙️</div>
+    <div class="card-title">Backend Engineer</div>
+    <div class="card-desc">Design and scale our API infrastructure. Build systems that handle millions of requests reliably.</div>
+    <div class="card-tags">
+      <span class="tag remote">Remote</span>
+      <span class="tag">Full-time</span>
+    </div>
+    <div class="card-meta">
+      <span>🌍 Remote</span>
+      <span>·</span>
+      <span>💰 $85k – $125k</span>
+    </div>
+  </div>
+
+  <div class="card" data-cat="marketing" onclick="openModal('Brand & Content Strategist','Shape our voice and storytelling. Create campaigns that resonate with fashion-forward audiences globally.','📣',['Marketing','Remote','Full-time'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">📣</div>
+    <div class="card-title">Brand & Content Strategist</div>
+    <div class="card-desc">Shape our voice and storytelling. Create campaigns that resonate with global fashion audiences.</div>
+    <div class="card-tags">
+      <span class="tag remote">Remote</span>
+      <span class="tag">Full-time</span>
+    </div>
+    <div class="card-meta">
+      <span>🌍 Remote</span>
+      <span>·</span>
+      <span>💰 $60k – $85k</span>
+    </div>
+  </div>
+
+  <div class="card" data-cat="operations" onclick="openModal('Operations Manager','Streamline our internal processes and keep teams running smoothly across time zones.','📋',['Operations','On-site','Full-time'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">📋</div>
+    <div class="card-title">Operations Manager</div>
+    <div class="card-desc">Keep teams running smoothly across time zones. Streamline processes and improve efficiency.</div>
+    <div class="card-tags">
+      <span class="tag">On-site</span>
+      <span class="tag">Full-time</span>
+    </div>
+    <div class="card-meta">
+      <span>🏢 On-site</span>
+      <span>·</span>
+      <span>💰 $65k – $90k</span>
+    </div>
+  </div>
+
+  <div class="card" data-cat="design" onclick="openModal('Motion Designer','Bring our brand to life through animation and visual storytelling across digital platforms.','✨',['Design','Remote','Contract'])">
+    <div class="card-arrow">↗</div>
+    <div class="card-icon">✨</div>
+    <div class="card-title">Motion Designer</div>
+    <div class="card-desc">Bring our brand to life through animation and visual storytelling across digital platforms.</div>
+    <div class="card-tags">
+      <span class="tag remote">Remote</span>
+      <span class="tag">Contract</span>
+    </div>
+    <div class="card-meta">
+      <span>🌍 Remote</span>
+      <span>·</span>
+      <span>💰 $50k – $75k</span>
+    </div>
+  </div>
+
+  <!-- WIDE CTA CARD -->
+  <div class="card wide" data-cat="all">
+    <div class="card-icon">💼</div>
+    <div class="wide-text">
+      <div class="card-title" style="margin-bottom:6px;">Don't See Your Role?</div>
+      <div class="card-desc">We're always looking for exceptional talent. Send us your CV and tell us how you'd contribute.</div>
+    </div>
+    <button class="cta-btn" onclick="openModal('Open Application','We love hearing from talented people. Tell us who you are and how you can contribute to SILCO.','💌',['Open Role','Any Location'])">Apply Anyway</button>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <div class="card-icon" id="m-icon" style="font-size:2rem;margin-bottom:12px"></div>
+    <h2 id="m-title"></h2>
+    <p id="m-desc"></p>
+    <div class="modal-tags" id="m-tags"></div>
+    <input type="text" placeholder="Your full name" />
+    <input type="email" placeholder="Email address" />
+    <textarea placeholder="Why do you want to join SILCO? (optional)"></textarea>
+    <div class="modal-actions">
+      <button class="btn-apply" onclick="submitApply()">Submit Application</button>
+      <button class="btn-close" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-logo">
+      <h2>SILCO</h2>
+      <p>Building secure and futuristic digital experiences.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="../marketplace.html">Products</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h3>Resources</h3>
+      <ul>
+        <li><a href="#">Docs</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SILCO. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+  function openModal(title, desc, icon, tags) {
+    document.getElementById('m-title').textContent = title;
+    document.getElementById('m-desc').textContent = desc;
+    document.getElementById('m-icon').textContent = icon;
+    const tc = document.getElementById('m-tags');
+    tc.innerHTML = tags.map(t => `<span class="tag ${t==='Featured'?'teal':t==='Remote'?'remote':''}">${t}</span>`).join('');
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  function closeOnOverlay(e) {
+    if (e.target.id === 'modal') closeModal();
+  }
+  function submitApply() {
+    closeModal();
+    // simple feedback
+    const toast = document.createElement('div');
+    toast.textContent = '✓ Application submitted!';
+    Object.assign(toast.style, {
+      position:'fixed', bottom:'32px', left:'50%', transform:'translateX(-50%)',
+      background:'var(--teal)', color:'#000', padding:'12px 28px',
+      borderRadius:'8px', fontFamily:"'Barlow Condensed',sans-serif",
+      fontWeight:'700', letterSpacing:'0.08em', zIndex:'9999',
+      opacity:'0', transition:'opacity 0.3s'
+    });
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => { toast.style.opacity='1'; });
+    setTimeout(() => { toast.style.opacity='0'; setTimeout(()=>toast.remove(),400); }, 2500);
+  }
+  function filterJobs(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card[data-cat]').forEach(c => {
+      const cv = c.dataset.cat;
+      c.style.display = (cat === 'all' || cv === cat || cv === 'all') ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
